@@ -1,0 +1,12 @@
+CHAR LOCK (verbatim/scene): "Milo, plump orange tabby cat, 1:2 head-body ratio, white chin/paws, notched left ear, brass bell on blue collar."
+LOOK LOCK: "Stylized 3D storybook, 16:9, 24fps, 35mm lens, indigo rain (#1B2E46) vs warm amber brass rain-lantern (#FFB347), wet cobbles."
+PROMPT: [CHAR LOCK] + [BEAT/CAM] + [LOOK LOCK] + "No morphing, extra limbs, collar shift."
+WORKFLOW:
+1) Flux.1 Dev (28 steps, CFG=3.5, seed=4207): 3-view Milo sheet + rain-lantern.
+2) Flux + IP-Adapter (wt=0.85): render start/end stills per 5s shot.
+3) Kling 1.6 Pro I2V (start+end lock, motion=0.45, 1080p/24fps): chain clips.
+4) SOUND LOCK (Resolve): unbroken 20s bed—Udio cello-piano (68 BPM), ElevenLabs steady rain (-18 LUFS) + 180Hz lantern hum (-24 LUFS); duck rain -3dB under eaves, never cut stems.
+SCENES (paste PROMPT):
+S1 Push-in: Milo spots glowing lantern in wet alley.
+S2 Low track: Milo carries lantern past puddles.
+S3 Pull-back: Milo curls under eaves as lantern warms lane.
